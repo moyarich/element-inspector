@@ -1,0 +1,17 @@
+{
+  "name": "@moyarich/element-inspector-demo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "bash ./scripts/run-demo-interactive.sh",
+    "demo:interactive": "npm run demo",
+    "demo:gif": "npm run build:demo --workspace @moyarich/element-inspector && node create-demo.mjs",
+    "demo:run": "npm run build:demo --workspace @moyarich/element-inspector && node extension.smoke.mjs",
+    "demo:smoke": "npm run build:demo --workspace @moyarich/element-inspector && node extension.smoke.mjs --ci"
+  },
+  "devDependencies": {
+    "chalk": "^6.0.0",
+    "puppeteer": "^25.5.0"
+  }
+}
