@@ -1,5 +1,9 @@
 name: 'Release: Create Pull Request (review versions)'
 
+run-name: >-
+  Release Create PR · ${{ inputs.package }} · ${{ inputs.version-mode }} ·
+  ${{ inputs.dry-run && 'preview only' || 'open PR' }}
+
 on:
   workflow_dispatch:
     inputs:
@@ -37,6 +41,10 @@ on:
         type: string
         required: true
         default: main
+      create-pr-without-version-changes:
+        description: Create a release PR for editing README, changelog, or other files without changing versions
+        type: boolean
+        default: false
       dry-run:
         description: Preview version changes only; disable to create a release pull request
         type: boolean
@@ -70,6 +78,7 @@ jobs:
       version-bump: ${{ inputs.version-bump }}
       exact-version: ${{ inputs.exact-version }}
       target-branch: ${{ inputs.target-branch }}
+      create-pr-without-version-changes: ${{ inputs.create-pr-without-version-changes }}
       dry-run: ${{ inputs.dry-run }}
     secrets:
       workflow-token: ${{ secrets._WORKFLOW_TOKEN }}
