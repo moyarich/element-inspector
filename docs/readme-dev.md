@@ -4,6 +4,12 @@ This guide contains development-only setup and tooling for Element Inspector.
 
 For manual loading of downloaded release packages, see [manual-install.md](manual-install.md).
 
+## Workspace layout
+
+- `packages/element-inspector`: browser extension, build configuration and local/store publishing scripts.
+- `apps/demo`: browser smoke tests and demo recording tools.
+- The repository root owns the npm lockfile and forwards development commands to the appropriate workspace.
+
 ## Build from source
 
 Requirements:
@@ -28,8 +34,8 @@ npm run local
 Detected Chrome, Chrome Canary/Beta, Edge, Brave, Chromium, Firefox, and Firefox Developer Edition installations are offered when available. You can bypass `fzf` by passing the action and browser slug directly:
 
 ```bash
-bash ./scripts/local-extension.sh install firefox
-bash ./scripts/local-extension.sh uninstall firefox
+npm run local -- install firefox
+npm run local -- uninstall firefox
 ```
 
 #### Firefox
@@ -87,7 +93,7 @@ Create a Firefox package:
 npm run build:firefox
 ```
 
-The builds create `dist-chrome.zip` and `dist-firefox.zip`. The unpacked extension is written to `dist`.
+The builds create `packages/element-inspector/dist-chrome.zip` and `packages/element-inspector/dist-firefox.zip`. The unpacked extension is written to `packages/element-inspector/dist`.
 
 Run type checking and linting without building:
 
@@ -98,11 +104,10 @@ npm run lint:types
 Choose how to run the demo with the interactive picker:
 
 ```bash
-./scripts/run-demo-interactive.sh
+npm run demo
 ```
 
-The launcher is standalone and does not read `package.json` or invoke npm.
-`npm run demo` is also available as a convenience alias.
+The launcher builds the extension workspace before running a demo.
 
 To regenerate the README demo directly:
 

@@ -17,3 +17,8 @@ dist/
 *.zip
 zipfiles/*
 !zipfiles/.gitkeep
+
+# Workspace dependencies and generated demo artifacts
+node_modules/
+apps/demo/artifacts/
+web-ext-artifacts/
