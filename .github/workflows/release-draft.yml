@@ -1,4 +1,4 @@
-name: Release Draft
+name: 'Release: Create or Update GitHub Drafts (no PR)'
 
 run-name: >-
   Release draft · ${{ github.event_name == 'workflow_dispatch' && inputs.package ||

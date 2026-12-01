@@ -1,7 +1,7 @@
-name: Release package
+name: 'Release: Draft or Publish Directly (no PR)'
 
 run-name: >-
-  Release · ${{ inputs.package }} · ${{ inputs.version-mode }}${{ inputs.version-mode
+  Direct release · ${{ inputs.package }} · ${{ inputs.version-mode }}${{ inputs.version-mode
   == 'bump' && format(':{0}', inputs.version-bump) || inputs.version-mode == 'exact'
   && format(':{0}', inputs.exact-version) || '' }} · ${{ inputs.draft && 'draft' ||
   'published' }} · dry-run=${{ inputs.dry-run }}
