@@ -1,4 +1,4 @@
-name: Release tag management
+name: "Release Recovery / Manage Tags"
 
 on:
   workflow_dispatch:

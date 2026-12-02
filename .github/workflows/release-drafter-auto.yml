@@ -1,10 +1,12 @@
-name: "Release: Create or Update GitHub Drafts (no PR)"
+name: "Release / Drafter Auto"
 
 run-name: >-
   Release draft · ${{ github.event_name == 'workflow_dispatch' && inputs.package ||
   'changed' }}
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
     inputs:
       show-input-summary:
@@ -97,7 +99,7 @@ jobs:
     with:
       packages-directory: packages
       use-workspaces: true
-      include-root-package: ${{ inputs.include-root-package }}
+      include-root-package: ${{ github.event_name == 'workflow_dispatch' && inputs.include-root-package == true }}
       require-publish-config: false
       workspace-tools-source: ${{ inputs.workspace-tools-source || 'auto' }}
 
@@ -109,7 +111,7 @@ jobs:
     uses: moyarich/reusable-workflows/.github/workflows/reusable_release-select-packages.yml@main
     with:
       packages-json: ${{ needs.discover-packages.outputs.packages }}
-      ignored-paths-json: '[".github/workflows/release-draft.yml"]'
+      ignored-paths-json: '[".github/workflows/release-drafter-auto.yml"]'
       package: ${{ github.event_name == 'workflow_dispatch' && inputs.package ||
         'all' }}
       changed-packages-only: ${{ github.event_name == 'workflow_dispatch' && inputs.changed-packages-only || false }}
@@ -117,7 +119,7 @@ jobs:
       before-sha: ${{ github.event.before || '' }}
       after-sha: ${{ github.sha }}
       target-branch: ${{ github.ref_name }}
-      version-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.version-mode || '' }}
+      version-mode: ${{ github.event_name == 'workflow_dispatch' && inputs.version-mode || 'auto' }}
       version-bump: ${{ github.event_name == 'workflow_dispatch' && inputs.version-bump || '' }}
       exact-version: ${{ github.event_name == 'workflow_dispatch' && inputs.exact-version || '' }}
 

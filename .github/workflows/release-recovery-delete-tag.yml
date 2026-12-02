@@ -1,4 +1,4 @@
-name: Delete release and tag
+name: "Release Recovery / Delete Release and Tag"
 
 run-name: >-
   Delete release and tag · ${{ inputs.tag }} · dry-run=${{ inputs.dry-run }}

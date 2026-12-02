@@ -1,4 +1,4 @@
-name: "Release: Draft or Publish Directly (no PR)"
+name: "Release / Package Assets"
 
 run-name: >-
   Direct release · ${{ inputs.package }} · ${{ inputs.version-mode }}${{ inputs.version-mode

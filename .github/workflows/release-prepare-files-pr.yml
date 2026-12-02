@@ -1,4 +1,4 @@
-name: 'Release: Create Pull Request (review versions)'
+name: "Release / Prepare Files PR"
 
 run-name: >-
   Release Create PR · ${{ inputs.package }} · ${{ inputs.version-mode }} ·

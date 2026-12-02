@@ -1,4 +1,4 @@
-name: Publish browser extension
+name: "Publish / Browser Extension"
 
 run-name: >-
   Browser extension · ${{ inputs.package }} · ${{ inputs.registry }} · dry-run=${{ inputs.dry-run }}
@@ -13,7 +13,7 @@ on:
       package:
         description: Extension workspace containing package.json
         type: string
-        default: "packages/element-inspector"
+        default: "."
         required: true
       build-directory:
         description: Built browser extension folder
