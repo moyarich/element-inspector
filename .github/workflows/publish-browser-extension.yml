@@ -15,11 +15,18 @@ on:
         type: string
         default: "."
         required: true
-      build-directory:
-        description: Built browser extension folder
+      release-tag:
+        description: Existing canonical release tag (empty uses v plus version)
         type: string
-        default: dist
-        required: true
+        default: ""
+      artifact-variant:
+        description: Optional canonical browser archive variant
+        type: string
+        default: ""
+      registries-file:
+        description: Optional browser registry YAML file
+        type: string
+        default: ""
       registry:
         description: Browser extension store
         type: choice
@@ -39,7 +46,7 @@ on:
         type: string
         default: ""
       dry-run:
-        description: Validate and archive without submitting to either store
+        description: Verify canonical ZIP without store submission
         type: boolean
         default: true
 
@@ -59,18 +66,19 @@ jobs:
 
   publish:
     permissions:
-      contents: read
+      contents: write
+      packages: read
     uses: moyarich/reusable-workflows/.github/workflows/reusable_browser-extension-publish.yml@main
     with:
       package-directory: ${{ inputs.package }}
-      build-directory: ${{ inputs.build-directory }}
+      release-tag: ${{ inputs.release-tag }}
+      artifact-variant: ${{ inputs.artifact-variant }}
+      registries-file: ${{ inputs.registries-file }}
       registry: ${{ inputs.registry }}
       chrome-publisher-id: ${{ inputs.chrome-publisher-id }}
       chrome-extension-id: ${{ inputs.chrome-extension-id }}
       firefox-addon-id: ${{ inputs.firefox-addon-id }}
       dry-run: ${{ inputs.dry-run }}
-      install-command: npm ci --include=optional
-      build-command: npm run build --if-present
     secrets:
       chrome-client-id: ${{ secrets._CHROME_CLIENT_ID }}
       chrome-client-secret: ${{ secrets._CHROME_CLIENT_SECRET }}

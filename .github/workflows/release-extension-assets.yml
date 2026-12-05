@@ -1,0 +1,61 @@
+name: "Release / Extension Assets"
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact-type:
+        description: Extension artifact format
+        type: choice
+        options: [vscode, browser]
+        required: true
+      package-directory:
+        description: Extension directory containing package.json
+        type: string
+        default: "."
+      release-tag:
+        description: Existing canonical release tag
+        type: string
+        required: true
+      artifact-variant:
+        description: Optional platform or browser variant
+        type: string
+        default: ""
+      build-directory:
+        description: Built browser extension directory
+        type: string
+        default: dist
+      build-command:
+        description: Build command at the repository root
+        type: string
+        default: npm run build --if-present
+      package-command:
+        description: Optional custom packaging command
+        type: string
+        default: ""
+      artifact-glob:
+        description: Archive path produced by custom packaging
+        type: string
+        default: ""
+      dry-run:
+        description: Validate packaging without uploading release assets
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  package:
+    permissions:
+      contents: write
+      packages: read
+    uses: moyarich/reusable-workflows/.github/workflows/reusable_release-extension-assets.yml@main
+    with:
+      artifact-type: ${{ inputs.artifact-type }}
+      package-directory: ${{ inputs.package-directory }}
+      release-tag: ${{ inputs.release-tag }}
+      artifact-variant: ${{ inputs.artifact-variant }}
+      build-directory: ${{ inputs.build-directory }}
+      build-command: ${{ inputs.build-command }}
+      package-command: ${{ inputs.package-command }}
+      artifact-glob: ${{ inputs.artifact-glob }}
+      dry-run: ${{ inputs.dry-run }}
