@@ -109,10 +109,7 @@ const CONFIG = {
   artifact: {
     screenshots: path.resolve("artifacts", "screenshots"),
 
-    demoVideo: path.resolve("artifacts",
-      "demo",
-      "element-inspector-demo.webm",
-    ),
+    demoVideo: path.resolve("artifacts", "demo", "element-inspector-demo.webm"),
   },
 
   test: {
